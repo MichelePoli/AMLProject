@@ -8,7 +8,7 @@ This was our team project for Advanced Machine Learning at Politecnico di Torino
 
 ## The problem
 
-[LoveDA](https://github.com/Junjue-Wang/LoveDA) is an aerial imagery dataset with two domains, urban and rural, and 7 land-cover classes. A model trained on urban scenes sees regular geometry, man-made materials and consistent object scales. Rural scenes look very different: textures, vegetation and objects of widely varying size.
+[LoveDA](https://github.com/Junjue-Wang/LoveDA) is a 0.3 m remote-sensing dataset of 5,987 images from Nanjing, Changzhou and Wuhan. It has two domains, urban (2,522 images) and rural (3,465), and 7 classes: background, building, road, water, barren, forest, agriculture. The domains differ in content: buildings cover 32% of urban pixels but only 8% of rural ones. They also differ in appearance: urban scenes have regular geometry, man-made materials and consistent object scales. Rural scenes are more homogeneous in colour and are driven by texture, vegetation and objects of widely varying size.
 
 We train on **urban** (labelled source) and evaluate on **rural** (target). The setting is unsupervised domain adaptation, so no rural labels are used for training.
 
@@ -44,7 +44,7 @@ We train on **urban** (labelled source) and evaluate on **rural** (target). The 
 
 What we learned:
 - The domain shift halves accuracy, from 48.7% to 24.0% mIoU.
-- Photometric augmentation alone recovers as much as adversarial training or DACS. Color and lighting are a large part of the urban/rural gap.
+- Photometric augmentation alone (+6.8 mIoU points) recovers as much as adversarial training (+6.6) or DACS (+6.7). Color and lighting are a large part of the urban/rural gap.
 - Adversarial training and DACS reach similar mIoU but fail on different classes. Adversarial training does well on forest and collapses on roads, while DACS is the reverse. That points to combining them.
 - Architecture matters too. BiSeNet-STDC gave the best target-domain result.
 - OHEM cross-entropy with batch size 16 was clearly the best setup. Small batches and boundary loss destabilised training.
